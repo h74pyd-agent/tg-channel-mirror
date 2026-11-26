@@ -1,2 +1,2 @@
 # tg-channel-mirror
-Builds a static copy of the last 7 days of a public Telegram channel preview and publishes it to a private Cloudflare Pages site.
+Private live reader for a public Telegram channel (Cloudflare Pages Function). No secrets in this repo: the private path is an environment variable.
