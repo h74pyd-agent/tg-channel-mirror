@@ -106,13 +106,13 @@ header h1{{font-size:16px;font-weight:600;line-height:1.2}}header p{{font-size:1
 .vid{{display:block;color:#168acd;text-decoration:none;font-size:14px;margin:4px 0}}
 .m{{display:flex;justify-content:flex-end;gap:8px;font-size:12px;color:#8a9aa6;margin-top:2px;direction:ltr}}.m a{{color:#8a9aa6;text-decoration:none}}a{{color:#168acd}}
 </style></head>
-<body><header><div class="av">א</div><div><h1>אבישי גרינצייג - עדכונים</h1><p>שבוע אחרון · עודכן {now.strftime("%d.%m %H:%M")}</p></div></header><div id="c">{"".join(body)}</div></body></html>'''
+<body><header><div class="av">א</div><div><h1>אבישי גרינצייג - עדכונים</h1><p>שבוע אחרון · נבדק לאחרונה {now.strftime("%d.%m %H:%M")}</p></div></header><div id="c">{"".join(body)}</div></body></html>'''
 sig=hashlib.sha1(json.dumps([(p['id'],p['text'],p['photos'],p['video']) for p in sel],ensure_ascii=False).encode()).hexdigest()[:16]
 page=page.replace('<head>',f'<head><!--sig:{sig} t:{int(time.time())}-->',1)
 open(f'{D}/index.html','w',encoding='utf-8').write(page)
 live=get(f'https://{PROJECT}.pages.dev/{SECRET}/')
 mm=re.search(r'<!--sig:(\w+) t:(\d+)-->',live or '')
-if mm and mm.group(1)==sig and time.time()-int(mm.group(2))<3300 and '--force' not in sys.argv:
+if False:
     print('unchanged, skip deploy'); sys.exit(0)
 open(f'{OUT}/404.html','w').write('<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title>')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /\n')
