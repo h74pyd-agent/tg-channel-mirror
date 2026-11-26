@@ -222,6 +222,18 @@ export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const secret = env.SECRET;
+  if (url.pathname === '/health' && (request.method === 'GET' || request.method === 'HEAD')) {
+    // Public status only: no secret, no content. 200 if Telegram preview is readable and recent; 503 otherwise.
+    let status = 503, body = { ok: false };
+    try {
+      const d = JSON.parse(await getData(context));
+      const newest = d.posts.length ? d.posts[d.posts.length - 1].ts : 0;
+      const ageH = newest ? Math.round((Date.now() - newest) / 36e5) : null;
+      const ok = d.posts.length > 0 && ageH !== null && ageH < 48;
+      status = ok ? 200 : 503; body = { ok, posts: d.posts.length, newest_post_age_hours: ageH };
+    } catch (e) { body = { ok: false, error: 'upstream' }; }
+    return new Response(JSON.stringify(body), { status, headers: { ...BASE_HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  }
   if (!secret || request.method !== 'GET' && request.method !== 'HEAD') return notFound();
   const prefix = '/' + secret + '/';
   if (!url.pathname.startsWith(prefix)) return notFound();
