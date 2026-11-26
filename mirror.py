@@ -130,7 +130,7 @@ open(f'{OUT}/_headers','w').write(f"""/*
 """)
 print('size MB',sum(os.path.getsize(os.path.join(r,f)) for r,_,fs in os.walk(OUT) for f in fs)/1e6)
 if dry: sys.exit(0)
-subprocess.check_call(['npx','-y','wrangler@latest','pages','deploy',OUT,'--project-name='+PROJECT,'--branch=main','--commit-dirty=true'])
+subprocess.check_call(['npx','-y','wrangler@3','pages','deploy',OUT,'--project-name='+PROJECT,'--branch=main','--commit-dirty=true'])
 T=os.environ['CLOUDFLARE_API_TOKEN'];A=os.environ['CLOUDFLARE_ACCOUNT_ID']
 def api(m,p):
     return json.loads(urllib.request.urlopen(urllib.request.Request('https://api.cloudflare.com/client/v4'+p,method=m,headers={'Authorization':'Bearer '+T}),timeout=60).read())
