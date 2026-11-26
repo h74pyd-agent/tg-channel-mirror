@@ -190,7 +190,7 @@ async function scrape() {
       const id = Number(m[1]); const ts = Date.parse(t[1]); if (!Number.isFinite(ts)) continue;
       if (id < minId) { minId = id; minTs = ts; }
       if (ts < cutoff) continue;
-      const tx = /<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(b);
+      const tx = /<div class="tgme_widget_message_text js-message_text"[^>]*>([\s\S]*?)<\/div>/.exec(b);
       const photos = [...b.matchAll(/tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)/g)].map(x => imgPath(x[1])).filter(Boolean);
       const vd = /tgme_widget_message_video_thumb"[^>]*background-image:url\('([^']+)'\)/.exec(b);
       const hasVideo = /tgme_widget_message_video_player|tgme_widget_message_roundvideo/.test(b);
